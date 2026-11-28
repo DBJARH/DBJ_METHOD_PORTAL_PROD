@@ -7,8 +7,4 @@
 &lt;/ul&gt;
 &lt;p&gt;Each wheel is the same structure. Each wheel&amp;rsquo;s artifacts are specific to its topic.&lt;/p&gt;
 &lt;h2 id="one-or-many"&gt;One wheel or many wheels&lt;/h2&gt;
-&lt;p&gt;The DBJ ADM is designed to scale — from a single wheel covering an entire small organisation, to many concurrent wheels each scoped to a domain, programme, or capability cluster in a large enterprise. The concept is flexible by design; it does not impose full TOGAF rigour on organisations that cannot sustain it.&lt;/p&gt;</description></item><item><title>Requirements Management</title><link>https://method.dbj.org/adm/requirements.html</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://method.dbj.org/adm/requirements.html</guid><description>&lt;h2 id="requirements-management"&gt;Requirements Management&lt;/h2&gt;
-&lt;p&gt;&lt;strong&gt;Requirements Management&lt;/strong&gt; is the central entity of the TOGAF ADM wheel — visible in the diagram as the hub all wheel spokes connect to. It is not a step; it is a central persistent store that runs continuously throughout the wheel&amp;rsquo;s life.&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Requirements store is usually maintained on the organizational level, not one-per-project.
-Requirements on the higher level of abstractions: Conceptual or Logical have wider blast radius. Across projects.&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;The DBJ ADM is designed to scale — from a single wheel covering an entire small organisation, to many concurrent wheels each scoped to a domain, programme, or capability cluster in a large enterprise. The concept is flexible by design; it does not impose full TOGAF rigour on organisations that cannot sustain it.&lt;/p&gt;</description></item></channel></rss>
