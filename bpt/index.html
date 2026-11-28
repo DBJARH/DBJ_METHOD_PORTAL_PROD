@@ -61,6 +61,10 @@ That is the precondition for smooth BPT cycling and delivery.</p></blockquote><h
         subgraph B[&#34;Business Layer&#34;]
             I1(Initiative 1)
             I2(Initiative N)
+            BI1(Business Item)
+            BI2(Business Item)
+            I1 --&gt; BI1
+            I2 --&gt; BI2
         end
         subgraph P[&#34;Product Layer&#34;]
             P1(Product 1)
@@ -72,17 +76,17 @@ That is the precondition for smooth BPT cycling and delivery.</p></blockquote><h
             T2(Technology project 2)
             TN(Technology project N)
         end
-        I1 &lt;--&gt; P1
-        I1 &lt;--&gt; P2
-        I2 &lt;--&gt; PN
+        BI1 &lt;--&gt; P1
+        BI1 &lt;--&gt; P2
+        BI2 &lt;--&gt; PN
         P1 &lt;--&gt; T1
         P2 &lt;--&gt; T2
         PN &lt;--&gt; TN
     end
-</code></pre><p>Projects in the organization&rsquo;s planning are independent of each other: they are defined once and together, and immediately after that run separately, just as the organization layers themselves do. Information exchange is two-way throughout: during planning, development, and after deployment, all the way through the never-ending maintenance stage of the product. Enterprise Architecture (if present) oversees all initiatives and keeps them aligned.</p><div class="callout callout-important"><span class=callout-label>IMPORTANT</span><div class=callout-body><strong>Inside a BPT, Business domain contains projects only, never initiatives.</strong> A business initiative is an artifact of organization planning. One initiative can result in two or more products. The Business domain of a BPT develops exactly one product, and, if there is one, links to the Business Item deliverable of the organization planning. The connection between initiatives and BPT projects is made above the BPT, at the organization level.</div></div><p><strong>Figure: initiatives map onto BPT instances.</strong> Purpose: show where the link between the organization&rsquo;s initiatives and the BPT&rsquo;s projects is made. Logical view.</p><pre tabindex=0><code class=language-mermaid data-lang=mermaid>flowchart TD
+</code></pre><p>Projects in the organization&rsquo;s planning are independent of each other: they are defined once and together, and immediately after that run separately, just as the organization layers themselves do. Information exchange is two-way throughout: during planning, development, and after deployment, all the way through the never-ending maintenance stage of the product. Enterprise Architecture (if present) oversees all initiatives and keeps them aligned.</p><p>A <strong>Business Item</strong> is the deliverable a Business Initiative produces in organization planning — for example a business case, charter, or mandate. It exists outside the BPT: the Business domain of a BPT links to it, but does not own or contain it.</p><div class="callout callout-important"><span class=callout-label>IMPORTANT</span><div class=callout-body><strong>Inside a BPT, Business domain contains projects only, never initiatives.</strong> A business initiative is an artifact of organization planning. One initiative can result in two or more products. The Business domain of a BPT develops exactly one product, and, if there is one, links to the Business Item its initiative produced. The connection between initiatives and BPT projects is made above the BPT, at the organization level.</div></div><p><strong>Figure: initiatives map onto BPT instances.</strong> Purpose: show where the link between the organization&rsquo;s initiatives and the BPT&rsquo;s projects is made. Logical view.</p><pre tabindex=0><code class=language-mermaid data-lang=mermaid>flowchart TD
     subgraph PLAN[&#34;Organization planning (external to the Factory)&#34;]
-        I1(Initiative 1)
-        I2(Initiative N)
+        I1(Initiative 1) --&gt; BI1(Business Item)
+        I2(Initiative N) --&gt; BI2(Business Item)
     end
     subgraph FACTORY[&#34;Product Factory&#34;]
         subgraph BPT1[&#34;BPT instance 1&#34;]
@@ -98,8 +102,8 @@ That is the precondition for smooth BPT cycling and delivery.</p></blockquote><h
             B3(Business project) --- P3(Product project) --- T3(Technology project)
         end
     end
-    I1 --&gt;|&#34;links to: Business Item&#34;| B1
-    I1 --&gt;|&#34;links to: Business Item&#34;| B2
-    I2 --&gt;|&#34;links to: Business Item&#34;| B3
+    BI1 --&gt;|&#34;links to&#34;| B1
+    BI1 --&gt;|&#34;links to&#34;| B2
+    BI2 --&gt;|&#34;links to&#34;| B3
 </code></pre><h3 id=product-factory>Product Factory<a hidden class=anchor aria-hidden=true href=#product-factory>#</a></h3><p>One organization hosts one <strong>Product Factory</strong>, made of 1 to N BPT instances: one production line, one BPT instance, per Product. The factory scales horizontally, by adding one BPT instance per Product. Scalability is achieved by multiplying BPT instances.</p><h2 id=applicability>Scalability<a hidden class=anchor aria-hidden=true href=#applicability>#</a></h2><p>Above is a logical view. Not the physical Architecture.</p><ul><li><strong>Small organization, single product.</strong> One BPT instance: one project in the Business domain passes information to one project in the Product domain. Once the Business ↔ Product iterations have settled, the Product project requires the Technology domain to organize and execute development and delivery.</li><li><strong>Larger organization.</strong> 1 to N BPT instances in one Product Factory. How the organization plans across them, and how its initiatives are coordinated, for example in quarterly plans, is the organization&rsquo;s own and is not prescribed by the method.</li><li><strong>Physical form.</strong> On the physical level all the domains might be, for example, top level folders inside a single repository. For many organizations and products that is the right-sized BPT implementation. The domain might keep a simple folder and files structure, as ever before, for the five ADM deliverables.</li></ul><div class="callout callout-note"><span class=callout-label>NOTE</span><div class=callout-body>That seems much more complex in the formal definition than in implementation.</div></div><h2 id=summary>Summary<a hidden class=anchor aria-hidden=true href=#summary>#</a></h2><div class="callout callout-tip"><span class=callout-label>TIP</span><div class=callout-body><p><strong>Product unifies; Loop validates.</strong></p><p><strong>AI makes it fast. BPT makes it possible.</strong></p></div></div><p>Further reading:</p><ul><li><a href=/adm/dbj_adm.html>DBJ ADM</a> · <a href=/cmm/dbj_cmm.html>DBJ CMM</a> · <a href=/adoption/bdr.html>Business Decision Record</a> · <a href=https://iceberg.dbj.org/kb/roles-actors-jurisdictions/>Roles, Actors and Jurisdictions</a></li><li>Detour to <a href=/adoption/operational_efficiency.html>Operational Efficiency with AI</a>.</li></ul></div></main><footer class=footer><span>© <a href=mailto:dbj@dbj.org>dbj@dbj.org</a> · <a href=/ip_advisory.html>IP Advisory</a></span></footer><a href=#top id=top-link class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey=g><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
 </a><script src=/js/dbj-lightbox.min.32500268eb6fe2eb94ddae76c00c7cadb07ba54a6c0bb35447384235ef859ec5.js integrity="sha256-MlACaOtv4uuU3a52wAx8rbB7pUpsC7NURzhCNe+FnsU=" defer></script><script>let menu=document.getElementById("menu");if(menu){const e=localStorage.getItem("menu-scroll-position");e&&(menu.scrollLeft=parseInt(e,10)),menu.onscroll=function(){localStorage.setItem("menu-scroll-position",menu.scrollLeft)}}document.querySelectorAll('a[href^="#"]').forEach(e=>{e.addEventListener("click",function(e){e.preventDefault();var t=this.getAttribute("href").substr(1);window.matchMedia("(prefers-reduced-motion: reduce)").matches?document.querySelector(`[id='${decodeURIComponent(t)}']`).scrollIntoView():document.querySelector(`[id='${decodeURIComponent(t)}']`).scrollIntoView({behavior:"smooth"}),t==="top"?history.replaceState(null,null," "):history.pushState(null,null,`#${t}`)})})</script><script>var toplink=document.getElementById("top-link");window.onscroll=function(){const e=window.innerHeight;document.body.scrollTop>e||document.documentElement.scrollTop>e?toplink.classList.remove("hidden"):toplink.classList.add("hidden")}</script><script>document.getElementById("theme-toggle").addEventListener("click",()=>{const e=document.querySelector("html");e.dataset.theme==="dark"?(e.dataset.theme="light",localStorage.setItem("pref-theme","light")):(e.dataset.theme="dark",localStorage.setItem("pref-theme","dark"))})</script></body></html>

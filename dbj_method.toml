@@ -6,7 +6,7 @@
 # Where sequence matters, the item carries an explicit "order".
 
 [meta]
-version = "0.2"
+version = "0.4"
 rule    = "Official vocabulary. No synonyms, no reinterpretation. Keywords."
 method  = "Operational Method used by DBJ Product Factory. Delivering at the speed of AI"
 
@@ -92,6 +92,7 @@ meaning = "Continuous improvement embedded in normal operation"
 [adm]
 definition       = "DBJ ADM. Iteration of Five steps around Requirements Management at the hub. Business is in the driving seat. Outputs are architectural content (decisions, principles, constraints, blueprints), not deployed systems. Present in each domain. Decoupled cycling. Agile."
 deliverable_rule = "Each step produces exactly one deliverable, by the same name. All five must co-exist and be signed off before a cycle closes."
+status_rule      = "A deliverable's sign-off is reaching status `done`. There is no separate sign-off step after it. A cycle closes only when all five deliverables are `done`."
 versioning       = "The whole-number part of a document version is the cycle number. 1.0 = first cycle closed."
 
 [adm.step.strategy_and_motivation]
@@ -129,6 +130,7 @@ deliverable = "Approved path forward, sequencing, cost, and governance sign-off"
 definition   = "One production line per Product : three decoupled domains, Business, Product, Technology, cycling in parallel and exchanging information asynchronously (the BPT Loop)."
 planning     = "Organization planning is external to the Factory. BPT Business domain can link to the Organization planning."
 initiative   = "Business Initiative is Artifact of organization planning. One Initiative can result in two or more products. BPT Business domain develops exactly one product. If there is one it links to the Business Item deliverable of the Organization Planning."
+business_item = "The deliverable a Business Initiative produces in organization planning: for example a business case, charter, or mandate. It exists outside the BPT. The BPT Business domain links to it but does not own or contain it."
 one_bpt      = "One product == one production line == one BPT instance. One organisation can host 1 to N BPT instances."
 wheel        = "Each domain contains one DBJ ADM wheel. Each wheel delivers exactly five deliverables. Five per each rotation."
 traceability = "Every deliverable is traceable to the domain it originated from. Domain association is always explicit, even where roles overlap. Issue origin must be preserved."
