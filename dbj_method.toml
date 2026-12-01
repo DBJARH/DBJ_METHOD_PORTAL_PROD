@@ -1,6 +1,8 @@
 # dbj_method.toml - canonical definitions of the DBJ Method.
-# One definition, one place. Chapters render these; nobody copies them.
 # Published verbatim at https://method.dbj.org/dbj_method.toml
+#
+# NOTE: This is static content. It is read only. Once defined it stays as it is. Single source of truth.
+# MOTE: One definition, one place. Chapters render these; nobody copies them.
 #
 # Addressing: every definition has a dotted key path, e.g. bpt.domain.technology.mandate
 # Where sequence matters, the item carries an explicit "order".
@@ -8,7 +10,7 @@
 [meta]
 version = "0.5"
 rule    = "Official vocabulary. No synonyms, no reinterpretation. Keywords."
-method  = "Operational Method used by DBJ Product Factory. Delivering at the speed of AI"
+method  = "Operational Method used by DBJ Method 'Buyers'. Delivering at the speed of AI"
 
 # ---------------- TAXONOMY ----------------
 [taxonomy]
