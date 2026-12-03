@@ -92,40 +92,40 @@ meaning = "Continuous improvement embedded in normal operation"
 
 # ---------------- ADM ----------------
 [adm]
-definition       = "DBJ ADM. Iteration of Five steps around Requirements Management at the hub. Business is in the driving seat. Outputs are architectural content (decisions, principles, constraints, blueprints), not deployed systems. Present in each domain. Decoupled cycling. Agile."
+definition       = "DBJ ADM. Iteration of Five steps around Requirements Management at the hub. Domain team is in the driving seat. Outputs are architectural content (decisions, principles, constraints, blueprints), not deployed systems. Present in each domain. Decoupled cycling. Agile."
 deliverable_rule = "Each step produces exactly one deliverable, by the same name. All five must co-exist and be signed off before a cycle closes."
-status_rule      = "A deliverable's sign-off is reaching status `done`. There is no separate sign-off step after it. A cycle closes only when all five deliverables are `done`."
+status_rule      = "A deliverable's sign-off is reaching status `done`. There is no separate sign-off step after it. A cycle closes only when all five deliverables are `done`. After `done` status is `none`; reserved for non started deliverable."
 versioning       = "Cycle numbers are plain integers, starting at 0 (ADM never started), independent of document version numbers."
 
 [adm.step.strategy]
 order       = 1
 name        = "Strategy"
 taxonomy    = "conceptual"
-deliverable = "Constraints and non-negotiables that govern the entire wheel"
+deliverable = "Constraints and non-negotiables that govern the entire wheel. These are not mandatory words, to be followed letter by letter."
 
 [adm.step.business]
 order       = 2
 name        = "Business"
 taxonomy    = "conceptual"
-deliverable = "Business case, scope, and stakeholder sign-off"
+deliverable = "Business case, scope, and stakeholder sign-off. These are not mandatory words, to be followed letter by letter."
 
 [adm.step.application]
 order       = 3
 name        = "Application"
 taxonomy    = "logical"
-deliverable = "Logical architecture: information systems and their interfaces"
+deliverable = "Logical architecture: information systems and their interfaces. These are not mandatory words, to be followed letter by letter."
 
 [adm.step.technology]
 order       = 4
 name        = "Technology"
 taxonomy    = "physical"
-deliverable = "Physical architecture: infrastructure, platforms, and deployment topology"
+deliverable = "Physical architecture: infrastructure, platforms, and deployment topology. These are not mandatory words, to be followed letter by letter."
 
 [adm.step.implementation]
 order       = 5
 name        = "Implementation"
 taxonomy    = "implementation"
-deliverable = "Approved path forward, sequencing, cost, and governance sign-off"
+deliverable = "Approved path forward, sequencing, cost, and governance sign-off. These are not mandatory words, to be followed letter by letter."
 
 # ---------------- BPT ----------------
 [bpt]
@@ -148,7 +148,7 @@ order   = 1
 name    = "Business"
 mandate = "Develops one product, usually the outcome of the organization planning. Defines strategic intent. Owns the WHY questions and answers. Commissions work and conducts final approval. if used by the organization, BDRs are managed here"
 
-[bpt.domain.products]
+[bpt.domain.product]
 order   = 2
 name    = "Product"
 mandate = "From WHY to WHAT. Translates Business domain information into requirements. Business Analyst (BA) is a recommend role in this domain. Business workflows are recommended tools. Products domain owns the how. Logical Bridge between Business intent and Technology execution."
@@ -164,40 +164,40 @@ description = "Fully described by 3 domains x 5 = 15 deliverables: three domains
 
 [bpt.cycle]
 definition = "The iteration between two adjacent domains. Uses ADMs deliverables."
-closure    = "A cycle is satisfied when the two adjacent domains agree. What is agreed depends on the domains and the kind of Product."
+closure    = "A cycle is satisfied when the two adjacent domains agree. What is agreed depends on the domains teams."
 
 [bpt.cycle.one]
 order   = 1
-between = ["business", "products"]
+between = ["business", "product"]
 
 [bpt.cycle.two]
 order   = 2
-between = ["products", "technology"]
+between = ["product", "technology"]
 
 [bpt.stream.require]
 order  = 1
 name   = "Require"
 intent = "Business declares product; Product domain refines."
-between = ["business", "products"]
+between = ["business", "product"]
 
 [bpt.stream.develop]
 order  = 2
 name   = "Develop"
 intent = "Information for Technology to build to product specifications"
-between = ["products", "technology"]
+between = ["product", "technology"]
 
 [bpt.stream.deploy]
 order  = 3
 name   = "Deploy"
 intent = "Technology prepares the product for UAT. Products manages the UAT. After UAT is passed, Business gives final approval and the Product is released into operations."
-between = ["products", "technology"]
+between = ["product", "technology"]
 
 [bpt.stream.evaluate]
 order  = 4
 name   = "Evaluate"
 intent = "Measure outcomes against business objectives; feed back into the next cycle. Final approval."
-between = ["business", "products"]
+between = ["business", "product"]
 
 [bpt.domain_lead]
-definition = "Role each domain appoints, responsible for architecture decisions within the domain scope. Co-owns BPT cycle governance."
+definition = "Administrative role. Each domain appoints one `lead`. Responsible for decisions within the domain scope."
 
